@@ -1,47 +1,61 @@
 {
-	"totalTokens": 4409,
+	"totalTokens": 4574,
 	"chains": [
 		{
 			"id": "1",
 			"name": "Ethereum",
 			"slug": "ethereum",
-			"count": 1779,
+			"count": 1799,
 			"explorer": "https://etherscan.io"
+		},
+		{
+			"id": "43114",
+			"name": "Avalanche",
+			"slug": "avalanche",
+			"count": 47,
+			"explorer": "https://snowtrace.io"
 		},
 		{
 			"id": "8453",
 			"name": "Base",
 			"slug": "base",
-			"count": 1013,
+			"count": 1062,
 			"explorer": "https://basescan.org"
 		},
 		{
 			"id": "10",
 			"name": "Optimism",
 			"slug": "optimism",
-			"count": 462,
+			"count": 465,
 			"explorer": "https://optimistic.etherscan.io"
-		},
-		{
-			"id": "43114",
-			"name": "Avalanche",
-			"slug": "avalanche",
-			"count": 45,
-			"explorer": "https://snowtrace.io"
 		},
 		{
 			"id": "42161",
 			"name": "Arbitrum",
 			"slug": "arbitrum",
-			"count": 138,
+			"count": 162,
 			"explorer": "https://arbiscan.io"
 		},
 		{
 			"id": "57073",
 			"name": "Ink",
 			"slug": "ink",
-			"count": 34,
+			"count": 42,
 			"explorer": "https://explorer.inkonchain.com"
+		},
+		{
+			"id": "42220",
+			"name": "Celo",
+			"slug": "celo",
+			"count": 30,
+			"explorer": "https://celoscan.io"
+		},
+		{
+			"id": "60808",
+			"name": "BOB",
+			"slug": "bob",
+			"count": 34,
+			"explorer": "https://explorer.gobob.xyz"
 		},
 		{
 			"id": "1135",
@@ -58,25 +72,32 @@
 			"explorer": "https://zkevm.polygonscan.com"
 		},
 		{
-			"id": "42220",
-			"name": "Celo",
-			"slug": "celo",
-			"count": 28,
-			"explorer": "https://celoscan.io"
+			"id": "100",
+			"name": "Gnosis",
+			"slug": "gnosis",
+			"count": 26,
+			"explorer": "https://gnosisscan.io"
 		},
 		{
 			"id": "56",
 			"name": "BSC",
 			"slug": "bsc",
-			"count": 221,
+			"count": 224,
 			"explorer": "https://bscscan.com"
 		},
 		{
 			"id": "137",
 			"name": "Polygon",
 			"slug": "polygon",
-			"count": 115,
+			"count": 118,
 			"explorer": "https://polygonscan.com"
+		},
+		{
+			"id": "34443",
+			"name": "Mode",
+			"slug": "mode",
+			"count": 32,
+			"explorer": "https://modescan.io"
 		},
 		{
 			"id": "130",
@@ -96,7 +117,7 @@
 			"id": "1151111081099710",
 			"name": "Solana",
 			"slug": "solana",
-			"count": 40
+			"count": 42
 		},
 		{
 			"id": "5000",
@@ -106,13 +127,6 @@
 			"explorer": "https://mantlescan.xyz/"
 		},
 		{
-			"id": "747474",
-			"name": "Katana",
-			"slug": "katana",
-			"count": 15,
-			"explorer": "https://katanascan.com"
-		},
-		{
 			"id": "252",
 			"name": "Fraxtal",
 			"slug": "fraxtal",
@@ -120,18 +134,11 @@
 			"explorer": "https://fraxscan.com"
 		},
 		{
-			"id": "60808",
-			"name": "BOB",
-			"slug": "bob",
-			"count": 34,
-			"explorer": "https://explorer.gobob.xyz"
-		},
-		{
-			"id": "34443",
-			"name": "Mode",
-			"slug": "mode",
-			"count": 32,
-			"explorer": "https://modescan.io"
+			"id": "747474",
+			"name": "Katana",
+			"slug": "katana",
+			"count": 15,
+			"explorer": "https://katanascan.com"
 		},
 		{
 			"id": "250",
@@ -155,11 +162,11 @@
 			"explorer": "https://berascan.com"
 		},
 		{
-			"id": "100",
-			"name": "Gnosis",
-			"slug": "gnosis",
-			"count": 26,
-			"explorer": "https://gnosisscan.io"
+			"id": "324",
+			"name": "ZkSync Era",
+			"slug": "zksync-era",
+			"count": 7,
+			"explorer": "https://explorer.zksync.io/"
 		},
 		{
 			"id": "59144",
@@ -167,13 +174,6 @@
 			"slug": "linea",
 			"count": 14,
 			"explorer": "https://lineascan.build"
-		},
-		{
-			"id": "324",
-			"name": "ZkSync Era",
-			"slug": "zksync-era",
-			"count": 7,
-			"explorer": "https://explorer.zksync.io/"
 		},
 		{
 			"id": "81457",
@@ -202,6 +202,13 @@
 			"slug": "subtensor-evm",
 			"count": 1,
 			"explorer": "https://evm.taostats.io"
+		},
+		{
+			"id": "999",
+			"name": "HyperEVM",
+			"slug": "hyperevm",
+			"count": 1,
+			"explorer": "https://hyperevmscan.io"
 		},
 		{
 			"id": "1750",
@@ -235,14 +242,14 @@
 			"id": "4663",
 			"name": "Robinhood",
 			"slug": "robinhood",
-			"count": 30,
+			"count": 68,
 			"explorer": "https://robinhoodchain.blockscout.com"
 		},
 		{
 			"id": "5042",
 			"name": "Arc",
 			"slug": "arc",
-			"count": 9
+			"count": 10
 		},
 		{
 			"id": "5330",
@@ -264,6 +271,12 @@
 			"slug": "plume",
 			"count": 18,
 			"explorer": "https://explorer.plume.org"
+		},
+		{
+			"id": "99901",
+			"name": "Chain 99901",
+			"slug": "chain-99901",
+			"count": 9
 		},
 		{
 			"id": "728126428",
