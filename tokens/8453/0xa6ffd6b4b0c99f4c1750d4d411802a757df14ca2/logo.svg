@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="coinRim" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF2A8"/>
+      <stop offset="40%" stop-color="#E8B84B"/>
+      <stop offset="80%" stop-color="#B67C1B"/>
+      <stop offset="100%" stop-color="#7B4E08"/>
+    </radialGradient>
+    <radialGradient id="coinFace" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFF5BA"/>
+      <stop offset="35%" stop-color="#F1C351"/>
+      <stop offset="75%" stop-color="#C98E23"/>
+      <stop offset="100%" stop-color="#8C590C"/>
+    </radialGradient>
+    <linearGradient id="innerRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="50%" stop-color="#B97D19"/>
+      <stop offset="100%" stop-color="#FCE08B"/>
+    </linearGradient>
+    <linearGradient id="letterGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8C9"/>
+      <stop offset="45%" stop-color="#F4C752"/>
+      <stop offset="100%" stop-color="#A86E11"/>
+    </linearGradient>
+    <linearGradient id="starGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9CF"/>
+      <stop offset="100%" stop-color="#D99C2B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer coin rim -->
+  <circle cx="128" cy="128" r="124" fill="url(#coinRim)" stroke="#6E4406" stroke-width="3"/>
+  <!-- Main coin face -->
+  <circle cx="128" cy="128" r="115" fill="url(#coinFace)" stroke="#8A570B" stroke-width="2"/>
+  <!-- Inner decorative circle inside star ring -->
+  <circle cx="128" cy="128" r="85" fill="none" stroke="url(#innerRing)" stroke-width="3.5"/>
+  <circle cx="128" cy="128" r="81" fill="none" stroke="#85530A" stroke-width="1.2" opacity="0.7"/>
+
+  <!-- 16 small stars around the edge -->
+  <g id="stars">
+    <polygon points="128.00,20.80 129.53,24.90 133.90,25.08 130.47,27.80 131.64,32.02 128.00,29.60 124.36,32.02 125.53,27.80 122.10,25.08 126.47,24.90" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="166.65,28.49 168.18,32.58 172.55,32.77 169.12,35.49 170.30,39.70 166.65,37.29 163.01,39.70 164.18,35.49 160.75,32.77 165.12,32.58" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="199.42,50.38 200.95,54.48 205.31,54.67 201.89,57.39 203.06,61.60 199.42,59.18 195.77,61.60 196.95,57.39 193.52,54.67 197.89,54.48" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="221.31,83.15 222.84,87.25 227.21,87.43 223.78,90.15 224.96,94.36 221.31,91.95 217.67,94.36 218.84,90.15 215.42,87.43 219.78,87.25" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="229.00,121.80 230.53,125.90 234.90,126.08 231.47,128.80 232.64,133.02 229.00,130.60 225.36,133.02 226.53,128.80 223.10,126.08 227.47,125.90" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="221.31,160.45 222.84,164.55 227.21,164.74 223.78,167.45 224.96,171.67 221.31,169.25 217.67,171.67 218.84,167.45 215.42,164.74 219.78,164.55" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="199.42,193.22 200.95,197.31 205.31,197.50 201.89,200.22 203.06,204.43 199.42,202.02 195.77,204.43 196.95,200.22 193.52,197.50 197.89,197.31" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="166.65,215.11 168.18,219.21 172.55,219.40 169.12,222.12 170.30,226.33 166.65,223.91 163.01,226.33 164.18,222.12 160.75,219.40 165.12,219.21" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="128.00,222.80 129.53,226.90 133.90,227.08 130.47,229.80 131.64,234.02 128.00,231.60 124.36,234.02 125.53,229.80 122.10,227.08 126.47,226.90" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="89.35,215.11 90.88,219.21 95.25,219.40 91.82,222.12 92.99,226.33 89.35,223.91 85.70,226.33 86.88,222.12 83.45,219.40 87.82,219.21" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="56.58,193.22 58.11,197.31 62.48,197.50 59.05,200.22 60.23,204.43 56.58,202.02 52.94,204.43 54.11,200.22 50.69,197.50 55.05,197.31" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="34.69,160.45 36.22,164.55 40.58,164.74 37.16,167.45 38.33,171.67 34.69,169.25 31.04,171.67 32.22,167.45 28.79,164.74 33.16,164.55" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="27.00,121.80 28.53,125.90 32.90,126.08 29.47,128.80 30.64,133.02 27.00,130.60 23.36,133.02 24.53,128.80 21.10,126.08 25.47,125.90" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="34.69,83.15 36.22,87.25 40.58,87.43 37.16,90.15 38.33,94.36 34.69,91.95 31.04,94.36 32.22,90.15 28.79,87.43 33.16,87.25" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="56.58,50.38 58.11,54.48 62.48,54.67 59.05,57.39 60.23,61.60 56.58,59.18 52.94,61.60 54.11,57.39 50.69,54.67 55.05,54.48" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+    <polygon points="89.35,28.49 90.88,32.58 95.25,32.77 91.82,35.49 92.99,39.70 89.35,37.29 85.70,39.70 86.88,35.49 83.45,32.77 87.82,32.58" fill="url(#starGold)" stroke="#7A4F0B" stroke-width="0.6"/>
+  </g>
+
+  <!-- Bold stylized B with subtle coin shadow (pure vector paths) -->
+  <g transform="translate(2,3)" opacity="0.35">
+    <path fill="#4A2B02" d="M108 62 H120 V74 H136 V62 H148 V75 C163 78 171 87 171 100 C171 110 165 118 156 122 C168 126 175 136 175 149 C175 166 162 178 140 180 V194 H128 V181 H112 V194 H100 V181 H88 V166 H98 V90 H88 V75 H108 Z M116 91 V118 H137 C148 118 153 113 153 104 C153 96 148 91 137 91 Z M116 133 V165 H140 C151 165 157 159 157 149 C157 139 151 133 140 133 Z"/>
+  </g>
+  <path fill="url(#letterGold)" stroke="#6F4406" stroke-width="3" stroke-linejoin="round" d="M108 62 H120 V74 H136 V62 H148 V75 C163 78 171 87 171 100 C171 110 165 118 156 122 C168 126 175 136 175 149 C175 166 162 178 140 180 V194 H128 V181 H112 V194 H100 V181 H88 V166 H98 V90 H88 V75 H108 Z M116 91 V118 H137 C148 118 153 113 153 104 C153 96 148 91 137 91 Z M116 133 V165 H140 C151 165 157 159 157 149 C157 139 151 133 140 133 Z"/>
+</svg>
