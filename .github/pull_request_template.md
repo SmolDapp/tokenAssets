@@ -1,22 +1,25 @@
-Please review the following token assets:
+## ⚠️ Please use the submit form instead
 
-## 📑 Description
+**Token and network logos are added through [tokens.smold.app/submit](https://tokens.smold.app/submit), not by opening a pull request by hand.**
 
-<!-- Some basic information about the token you want to add -->
+Sign in with GitHub, pick the network, paste the address and upload an SVG: the form checks the logo, creates both PNG sizes, writes `info.json` and opens the pull request for you.
 
--   Token Name: ...
--   Project Website: https://... <!-- ⚠️ Your website MUST contain of the token address or the PR will be rejected -->
--   Explorer URI: https://...
+Manual pull requests are reviewed last and may be closed in favor of the form.
 
----
+<details>
+<summary>I cannot use the form</summary>
 
-## ✅ Checks
+Tell us why: …
 
-<!-- Make sure your pr passes the CI checks and do check the following fields as needed - -->
+-   **Chain:** Ethereum (`1`)
+-   **Address:** `0x…`
+-   **Symbol:** … · **Decimals:** …
+-   **Project:** <https://…>
 
--   [ ] I created a new folder with the token address (**all in lowercase** for EVM chains, **case sensitive** for Solana)
--   [ ] I added the token's logo as a `32x32` PNG file, named `logo-32.png`
--   [ ] I added the token's logo as a `128x128` PNG file, named `logo-128.png`
--   [ ] I added the token's logo as a SVG file, named `logo.svg`
--   [ ] My SVG logo is a proper SVG and does not contain base64 encoded elements
--   [ ] My documentation/website clearly display the token address
+-   [ ] Folder `tokens/{chainID}/{tokenAddress}/`: lowercase for EVM chains, case-sensitive for Solana
+-   [ ] `logo.svg` (pure vector, smaller than 150 KB, no scripts, external links or embedded images), `logo-32.png`, `logo-128.png`
+-   [ ] `info.json` with `name`, `symbol` and `decimals`
+-   [ ] This pull request only changes files under `tokens/` or `chains/`
+-   [ ] The project website or documentation clearly displays the token address
+
+</details>
