@@ -277,6 +277,10 @@ jobs:
                           console.log('::warning title=On-chain check::' + dir + ': ' + message);
                           summary.push('- ⚠️ `' + dir + '`: ' + message);
                       }
+                      function notice(dir, message) {
+                          console.log('::notice title=On-chain check::' + dir + ': ' + message);
+                          summary.push('- ℹ️ `' + dir + '`: ' + message);
+                      }
                       function pass(dir, message) {
                           console.log('Ok: ' + dir + ': ' + message);
                           summary.push('- ✅ `' + dir + '`: ' + message);
@@ -392,7 +396,7 @@ jobs:
                           if (!isB20) {
                               const sourcify = await sourcifyStatus(chainID, address);
                               if (sourcify === 'missing') {
-                                  warn(dir, 'source code not found on Sourcify (Etherscan not checked), verify it manually before merging');
+                                  notice(dir, 'source code not found on Sourcify (Etherscan not checked), verify it manually before merging');
                               }
                               if (sourcify === 'unknown') {
                                   console.log('Skip: ' + dir + ': Sourcify unavailable');
