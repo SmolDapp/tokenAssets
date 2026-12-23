@@ -330,7 +330,7 @@ jobs:
                           return null;
                       }
                       function sanitize(value) {
-                          return String(value).replace(/[^\x20-\x7E]/g, '').replace(/`/g, '').slice(0, 64);
+                          return String(value).replace(/[^A-Za-z0-9 .()$+-]/g, '').slice(0, 64);
                       }
                       async function checkFolder(dir) {
                           const match = /^tokens\/(\d+)\/(0x[0-9a-f]{40})$/.exec(dir);
