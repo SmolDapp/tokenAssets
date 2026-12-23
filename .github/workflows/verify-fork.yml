@@ -281,6 +281,9 @@ jobs:
                           console.log('Ok: ' + dir + ': ' + message);
                           summary.push('- ✅ `' + dir + '`: ' + message);
                       }
+                      function isRevert(error) {
+                          return error.code === 3 || /revert/i.test(String(error.message));
+                      }
                       async function rpc(url, method, params) {
                           for (let attempt = 0; attempt < 3; attempt++) {
                               if (attempt > 0) {
@@ -293,9 +296,15 @@ jobs:
                                       body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params}),
                                       signal: AbortSignal.timeout(10000)
                                   });
+                                  if (!response.ok) {
+                                      continue;
+                                  }
                                   const data = await response.json();
                                   if (data.error) {
-                                      return {reverted: true};
+                                      if (isRevert(data.error)) {
+                                          return {reverted: true};
+                                      }
+                                      continue;
                                   }
                                   return {result: data.result};
                               } catch {}
