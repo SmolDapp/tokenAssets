@@ -332,6 +332,24 @@ jobs:
                       function sanitize(value) {
                           return String(value).replace(/[^A-Za-z0-9 .()$+-]/g, '').slice(0, 64);
                       }
+                      async function sourcifyStatus(chainID, address) {
+                          try {
+                              const response = await fetch('https://sourcify.dev/server/v2/contract/' + chainID + '/' + address, {
+                                  headers: {'user-agent': 'SmolDapp-tokenAssets-ci'},
+                                  signal: AbortSignal.timeout(10000)
+                              });
+                              if (response.status === 404) {
+                                  return 'missing';
+                              }
+                              if (response.ok) {
+                                  const data = await response.json();
+                                  if (data.match === 'exact_match' || data.match === 'match') {
+                                      return 'verified';
+                                  }
+                              }
+                          } catch {}
+                          return 'unknown';
+                      }
                       async function checkFolder(dir) {
                           const match = /^tokens\/(\d+)\/(0x[0-9a-f]{40})$/.exec(dir);
                           if (!match || !fs.existsSync(dir)) {
@@ -353,6 +371,7 @@ jobs:
                               return;
                           }
                           let kind = 'contract found';
+                          let isB20 = false;
                           if (chainID === B20_CHAIN && address.startsWith(B20_PREFIX)) {
                               const initialized = await rpc(url, 'eth_call', [{to: B20_FACTORY, data: IS_B20_INITIALIZED + address.slice(2).padStart(64, '0')}, 'latest']);
                               if (initialized.unreachable) {
@@ -365,9 +384,19 @@ jobs:
                               }
                               console.log('::notice title=B20 native token::' + dir + ': Base B20 precompile, there is no source code to verify');
                               kind = 'B20 native token (Base precompile), there is no source code to verify';
+                              isB20 = true;
                           } else if (code.result === '0x') {
                               fail(dir, 'no contract is deployed at this address on chain ' + chainID);
                               return;
+                          }
+                          if (!isB20) {
+                              const sourcify = await sourcifyStatus(chainID, address);
+                              if (sourcify === 'missing') {
+                                  warn(dir, 'source code not found on Sourcify (Etherscan not checked), verify it manually before merging');
+                              }
+                              if (sourcify === 'unknown') {
+                                  console.log('Skip: ' + dir + ': Sourcify unavailable');
+                              }
                           }
                           const info = readInfo(dir);
                           if (!Number.isInteger(info?.decimals)) {
