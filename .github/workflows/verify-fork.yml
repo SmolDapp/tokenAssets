@@ -311,14 +311,26 @@ jobs:
                           }
                           return {unreachable: true};
                       }
-                      function readDecimals(dir) {
+                      function readInfo(dir) {
                           try {
-                              const info = JSON.parse(fs.readFileSync(path.join(dir, 'info.json'), 'utf8'));
-                              if (Number.isInteger(info.decimals)) {
-                                  return info.decimals;
+                              return JSON.parse(fs.readFileSync(path.join(dir, 'info.json'), 'utf8'));
+                          } catch {}
+                          return null;
+                      }
+                      function decodeString(hex) {
+                          try {
+                              if (hex.length >= 2 + 128 && BigInt(hex.slice(0, 66)) === 32n) {
+                                  const length = Number(BigInt('0x' + hex.slice(66, 130)));
+                                  return Buffer.from(hex.slice(130, 130 + length * 2), 'hex').toString('utf8');
+                              }
+                              if (hex.length === 66) {
+                                  return Buffer.from(hex.slice(2), 'hex').toString('utf8').split('\u0000')[0];
                               }
                           } catch {}
                           return null;
+                      }
+                      function sanitize(value) {
+                          return String(value).replace(/[^\x20-\x7E]/g, '').replace(/`/g, '').slice(0, 64);
                       }
                       async function checkFolder(dir) {
                           const match = /^tokens\/(\d+)\/(0x[0-9a-f]{40})$/.exec(dir);
@@ -357,11 +369,12 @@ jobs:
                               fail(dir, 'no contract is deployed at this address on chain ' + chainID);
                               return;
                           }
-                          const expected = readDecimals(dir);
-                          if (expected === null) {
+                          const info = readInfo(dir);
+                          if (!Number.isInteger(info?.decimals)) {
                               pass(dir, kind);
                               return;
                           }
+                          const expected = info.decimals;
                           const decimals = await rpc(url, 'eth_call', [{to: address, data: DECIMALS}, 'latest']);
                           if (decimals.unreachable) {
                               warn(dir, 'could not read decimals(), RPC unavailable');
@@ -375,6 +388,23 @@ jobs:
                           if (onchain !== expected) {
                               fail(dir, 'info.json decimals is ' + expected + ' but the contract returns ' + onchain);
                               return;
+                          }
+                          for (const [field, selector] of [['name', '0x06fdde03'], ['symbol', '0x95d89b41']]) {
+                              if (typeof info[field] !== 'string') {
+                                  continue;
+                              }
+                              const response = await rpc(url, 'eth_call', [{to: address, data: selector}, 'latest']);
+                              if (response.unreachable) {
+                                  warn(dir, 'could not read ' + field + '(), RPC unavailable');
+                                  continue;
+                              }
+                              const onchainValue = decodeString(response.result || '');
+                              if (onchainValue === null) {
+                                  continue;
+                              }
+                              if (onchainValue.trim() !== info[field].trim()) {
+                                  warn(dir, 'info.json ' + field + ' ' + JSON.stringify(sanitize(info[field])) + ' differs from the contract ' + field + ' ' + JSON.stringify(sanitize(onchainValue)));
+                              }
                           }
                           pass(dir, kind + ', decimals match (' + onchain + ')');
                       }
