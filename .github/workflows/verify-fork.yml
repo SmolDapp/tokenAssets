@@ -236,3 +236,154 @@ jobs:
                       if (failed) process.exit(1);
                       console.log('Ok: Solana addresses and info.json schemas valid');
               run: node -e "$VALIDATE_SCRIPT"
+
+            - name: Verify tokens on-chain
+              env:
+                  BASE_REF: ${{ github.base_ref }}
+                  ONCHAIN_SCRIPT: |
+                      const fs = require('fs');
+                      const path = require('path');
+                      const RPC = {
+                          1: 'https://ethereum-rpc.publicnode.com',
+                          10: 'https://optimism-rpc.publicnode.com',
+                          56: 'https://bsc-rpc.publicnode.com',
+                          100: 'https://gnosis-rpc.publicnode.com',
+                          130: 'https://unichain-rpc.publicnode.com',
+                          137: 'https://polygon-bor-rpc.publicnode.com',
+                          146: 'https://sonic-rpc.publicnode.com',
+                          250: 'https://fantom-rpc.publicnode.com',
+                          8453: 'https://base-rpc.publicnode.com',
+                          42161: 'https://arbitrum-one-rpc.publicnode.com',
+                          42220: 'https://celo-rpc.publicnode.com',
+                          43114: 'https://avalanche-c-chain-rpc.publicnode.com',
+                          59144: 'https://linea-rpc.publicnode.com',
+                          81457: 'https://blast-rpc.publicnode.com',
+                          534352: 'https://scroll-rpc.publicnode.com'
+                      };
+                      const B20_CHAIN = '8453';
+                      const B20_PREFIX = '0xb2' + '00'.repeat(9);
+                      const B20_FACTORY = '0xB20f000000000000000000000000000000000000';
+                      const IS_B20_INITIALIZED = '0x6a45ba98';
+                      const DECIMALS = '0x313ce567';
+                      const NATIVE_PLACEHOLDER = '0x' + 'e'.repeat(40);
+                      const summary = [];
+                      let failed = false;
+                      function fail(dir, message) {
+                          console.log('::error title=On-chain check::' + dir + ': ' + message);
+                          summary.push('- ❌ `' + dir + '`: ' + message);
+                          failed = true;
+                      }
+                      function warn(dir, message) {
+                          console.log('::warning title=On-chain check::' + dir + ': ' + message);
+                          summary.push('- ⚠️ `' + dir + '`: ' + message);
+                      }
+                      function pass(dir, message) {
+                          console.log('Ok: ' + dir + ': ' + message);
+                          summary.push('- ✅ `' + dir + '`: ' + message);
+                      }
+                      async function rpc(url, method, params) {
+                          for (let attempt = 0; attempt < 3; attempt++) {
+                              if (attempt > 0) {
+                                  await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** (attempt - 1)));
+                              }
+                              try {
+                                  const response = await fetch(url, {
+                                      method: 'POST',
+                                      headers: {'content-type': 'application/json'},
+                                      body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params}),
+                                      signal: AbortSignal.timeout(10000)
+                                  });
+                                  const data = await response.json();
+                                  if (data.error) {
+                                      return {reverted: true};
+                                  }
+                                  return {result: data.result};
+                              } catch {}
+                          }
+                          return {unreachable: true};
+                      }
+                      function readDecimals(dir) {
+                          try {
+                              const info = JSON.parse(fs.readFileSync(path.join(dir, 'info.json'), 'utf8'));
+                              if (Number.isInteger(info.decimals)) {
+                                  return info.decimals;
+                              }
+                          } catch {}
+                          return null;
+                      }
+                      async function checkFolder(dir) {
+                          const match = /^tokens\/(\d+)\/(0x[0-9a-f]{40})$/.exec(dir);
+                          if (!match || !fs.existsSync(dir)) {
+                              return;
+                          }
+                          const [, chainID, address] = match;
+                          if (address === NATIVE_PLACEHOLDER) {
+                              console.log('Skip: ' + dir + ': native token placeholder');
+                              return;
+                          }
+                          const url = RPC[chainID];
+                          if (!url) {
+                              console.log('Skip: ' + dir + ': no RPC configured for chain ' + chainID);
+                              return;
+                          }
+                          const code = await rpc(url, 'eth_getCode', [address, 'latest']);
+                          if (code.result === undefined) {
+                              warn(dir, 'could not read the contract code, RPC unavailable');
+                              return;
+                          }
+                          let kind = 'contract found';
+                          if (chainID === B20_CHAIN && address.startsWith(B20_PREFIX)) {
+                              const initialized = await rpc(url, 'eth_call', [{to: B20_FACTORY, data: IS_B20_INITIALIZED + address.slice(2).padStart(64, '0')}, 'latest']);
+                              if (initialized.unreachable) {
+                                  warn(dir, 'could not query the B20 factory, RPC unavailable');
+                                  return;
+                              }
+                              if (code.result !== '0xef' || !initialized.result || BigInt(initialized.result) !== 1n) {
+                                  fail(dir, 'address has the B20 format but no B20 token is deployed there');
+                                  return;
+                              }
+                              console.log('::notice title=B20 native token::' + dir + ': Base B20 precompile, there is no source code to verify');
+                              kind = 'B20 native token (Base precompile), there is no source code to verify';
+                          } else if (code.result === '0x') {
+                              fail(dir, 'no contract is deployed at this address on chain ' + chainID);
+                              return;
+                          }
+                          const expected = readDecimals(dir);
+                          if (expected === null) {
+                              pass(dir, kind);
+                              return;
+                          }
+                          const decimals = await rpc(url, 'eth_call', [{to: address, data: DECIMALS}, 'latest']);
+                          if (decimals.unreachable) {
+                              warn(dir, 'could not read decimals(), RPC unavailable');
+                              return;
+                          }
+                          if (!decimals.result || decimals.result.length < 66) {
+                              fail(dir, 'decimals() reverts or returns nothing, this is not a readable ERC-20');
+                              return;
+                          }
+                          const onchain = Number(BigInt(decimals.result.slice(0, 66)));
+                          if (onchain !== expected) {
+                              fail(dir, 'info.json decimals is ' + expected + ' but the contract returns ' + onchain);
+                              return;
+                          }
+                          pass(dir, kind + ', decimals match (' + onchain + ')');
+                      }
+                      (async () => {
+                          const dirs = (process.env.CHANGED_DIRS || '').split('\n').filter(Boolean);
+                          for (const dir of dirs) {
+                              await checkFolder(dir);
+                          }
+                          if (process.env.GITHUB_STEP_SUMMARY && summary.length) {
+                              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### On-chain checks\n' + summary.join('\n') + '\n');
+                          }
+                          if (failed) {
+                              process.exit(1);
+                          }
+                          console.log('Ok: on-chain checks done');
+                      })();
+              run: |
+                  git fetch origin "$BASE_REF"
+                  CHANGED_DIRS=$(git diff --name-only --diff-filter=d "origin/$BASE_REF"...HEAD -- tokens/ | cut -d/ -f1-3 | sort -u)
+                  export CHANGED_DIRS
+                  node -e "$ONCHAIN_SCRIPT"
