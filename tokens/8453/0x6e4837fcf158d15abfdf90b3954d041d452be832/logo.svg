@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8d94"/><stop offset="1" stop-color="#686a72"/></linearGradient>
+</defs>
+<g stroke-linejoin="miter" stroke-miterlimit="10">
+<circle cx="200" cy="200" r="171" fill="none" stroke="#2f3036" stroke-width="38"/>
+<circle cx="200" cy="200" r="171" fill="none" stroke="#c6c8ce" stroke-width="33"/>
+<circle cx="200" cy="200" r="171" fill="none" stroke="#787a82" stroke-width="27"/>
+<path fill-rule="evenodd" fill="url(#f)" stroke="#2f3036" stroke-width="3" d="M200 55 L317 265 L200 342 L83 265 Z M200 120 L132 250 L200 297 L268 250 Z"/>
+<path fill="none" stroke="#c6c8ce" stroke-width="2.6" d="M200 66 L309.500 262.500 L200 334.500 L90.500 262.500 Z"/>
+<path fill="none" stroke="#47484f" stroke-width="2.6" d="M200 109 L125 252 L200 304 L275 252 Z"/>
+<path fill="url(#f)" stroke="#2f3036" stroke-width="3" d="M200 165 L237 230 L163 230 Z"/>
+<path fill="none" stroke="#c6c8ce" stroke-width="2.200" d="M200 173 L230.500 226.300 L169.500 226.300 Z"/>
+</g></svg>
