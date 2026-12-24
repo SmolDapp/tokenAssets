@@ -2,7 +2,7 @@
     "version": {
         "major": 0,
         "minor": 0,
-        "patch": 766
+        "patch": 767
     },
     "tokens": {
         "1": [
@@ -3771,6 +3771,7 @@
             "0x877014E21c32feA108B6A1f45f367efc9a2d9B9F",
             "0x877935876F1b0Ac524d557d31fD4654233Db4524",
             "0x88558259CEDA5D8E681feDB55C50070fBD3da8f9",
+            "0x887a50B44938365C64A03291736d0b128C3130ED",
             "0x88a3548e2a662936268bFD4366e48D38183E3958",
             "0x88C23896a91e7f21cba56f4090193730630D5F04",
             "0x88Fb150BDc53A65fe94Dea0c9BA0a6dAf8C6e196",
