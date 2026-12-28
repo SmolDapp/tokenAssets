@@ -1,0 +1,13 @@
+{
+  "name": "WyreNet",
+  "symbol": "WYRE",
+  "decimals": 18,
+  "description": "Fixed-supply Avalanche C-Chain ecosystem token for WyreNet \u2014 VPN-less intercontinental E2EE P2P video/voice messenger, encrypted rooms, AI agent hub, and self-custodial vault.",
+  "website": "https://wyresup.com/wyre",
+  "tags": [
+    "avalanche",
+    "p2p",
+    "privacy",
+    "messaging"
+  ]
+}
