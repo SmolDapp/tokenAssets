@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><g transform="scale(.5)">
+  
+  <defs>
+    <linearGradient id="rim" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#F3D48A"/><stop offset=".45" stop-color="#C08A3E"/><stop offset="1" stop-color="#6E4317"/></linearGradient>
+    <radialGradient id="face" cx="32" cy="24" r="30" gradientUnits="userSpaceOnUse"><stop stop-color="#3A3326"/><stop offset=".6" stop-color="#231E17"/><stop offset="1" stop-color="#14110C"/></radialGradient>
+    <linearGradient id="bird" x1="32" y1="10" x2="32" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#FBE6AE"/><stop offset="1" stop-color="#C9954A"/></linearGradient>
+    <radialGradient id="orb" cx="32" cy="30.5" r="6" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".35" stop-color="#BDEBFF"/><stop offset="1" stop-color="#3FA9FF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#rim)"/>
+  <circle cx="32" cy="32" r="25.6" fill="url(#face)"/>
+  <circle cx="32" cy="32" r="23.2" stroke="#C08A3E" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="3 1.6"/>
+  <g fill="url(#bird)" stroke="url(#bird)" stroke-width=".8" stroke-linejoin="round">
+    <path d="M29.0 25.0 L24.0 19.5 L11.5 12.0 L17.5 20.5 L8.5 20.5 L15.5 26.5 L8.0 29.0 L16.5 31.5 L11.0 36.5 L27.0 34.0Z"/>
+    <path d="M35.0 25.0 L40.0 19.5 L52.5 12.0 L46.5 20.5 L55.5 20.5 L48.5 26.5 L56.0 29.0 L47.5 31.5 L53.0 36.5 L37.0 34.0Z"/>
+    <path d="M28.6 37.0 L25.5 48.0 L29.2 45.5 L32.0 50.5 L34.8 45.5 L38.5 48.0 L35.4 37.0Z"/>
+    <ellipse cx="32" cy="30.5" rx="5.2" ry="8"/>
+    <circle cx="32" cy="20" r="3.6"/>
+    <path d="M34.6 19.2 38 20.6 34.4 21.8Z"/>
+  </g>
+  <circle cx="32" cy="30.5" r="6" fill="url(#orb)"/>
+  <circle cx="32" cy="30.5" r="2" fill="#fff"/>
+</g></svg>
